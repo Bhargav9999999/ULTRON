@@ -1,13 +1,11 @@
-/* ULTRON · AI brain — Gemini primary, Ollama fallback */
+/* ULTRON · AI brain — Gemini only */
 const LLM = (() => {
   const read = k => localStorage[k] || '';
 
   const cfg = {
     get geminiKey()   { return read('geminiKey'); },
     get geminiModel() { return read('geminiModel') || 'gemini-1.5-flash-lite'; },
-    get thinking()    { return read('thinking') || 'HIGH'; },
-    get ollamaUrl()   { return read('ollama') || 'http://localhost:11434'; },
-    get ollamaModel() { return read('model') || 'llama3.2'; }
+    get thinking()    { return read('thinking') || 'HIGH'; }
   };
 
   const SYSTEM =
@@ -68,35 +66,12 @@ const LLM = (() => {
     });
   }
 
-  function ollama(messages, system) {
-    const url = cfg.ollamaUrl + '/api/chat';
-    const payload = {
-      model: cfg.ollamaModel,
-      stream: false,
-      messages: [{ role: 'system', content: system || SYSTEM }].concat(messages)
-    };
-    return withTimeout(fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })).then(r => {
-      if (!r.ok) throw new Error('Ollama ' + r.status);
-      return r.json();
-    }).then(j => (j.message && j.message.content) || '');
-  }
-
   function chat(messages, system) {
-    return gemini(messages, system).catch(err => {
-      console.warn('Gemini failed → Ollama:', err.message);
-      return ollama(messages, system);
-    });
+    return gemini(messages, system);
   }
 
   function ok() {
-    if (cfg.geminiKey) return Promise.resolve('gemini');
-    return fetch(cfg.ollamaUrl + '/api/tags')
-      .then(r => r.ok ? 'ollama' : 'none')
-      .catch(() => 'none');
+    return Promise.resolve(cfg.geminiKey ? 'gemini' : 'none');
   }
 
   const help = 'Brain offline. Open ⚙ Settings and add a Gemini API key.';

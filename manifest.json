@@ -1,0 +1,10 @@
+{
+  "name": "ULTRON",
+  "short_name": "ULTRON",
+  "description": "Adversarial AI partner. Exposes what you avoid.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0002",
+  "theme_color": "#0a0002",
+  "orientation": "any"
+}

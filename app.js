@@ -460,8 +460,6 @@ function openSettings() {
   setVal('#cfgGeminiKey', localStorage.geminiKey || '');
   setVal('#cfgGeminiModel', localStorage.geminiModel || 'gemini-1.5-flash-lite');
   setVal('#cfgThinking', localStorage.thinking || 'HIGH');
-  setVal('#cfgOllamaUrl', localStorage.ollama || 'http://localhost:11434');
-  setVal('#cfgOllamaModel', localStorage.model || 'llama3.2');
   setCheck('#cfgVoice', S.prefs.voice !== false);
   setCheck('#cfgConversation', !!S.prefs.conversation);
   setCheck('#cfgDaily', !!S.daily);
@@ -481,8 +479,6 @@ on('#cfgSave', 'click', () => {
   localStorage.geminiKey = getVal('#cfgGeminiKey').trim();
   localStorage.geminiModel = getVal('#cfgGeminiModel').trim() || 'gemini-1.5-flash-lite';
   localStorage.thinking = getVal('#cfgThinking', 'HIGH');
-  localStorage.ollama = getVal('#cfgOllamaUrl').trim();
-  localStorage.model = getVal('#cfgOllamaModel').trim();
   save(); render(); closeSettings();
   say('Config saved.', 'a', false);
 });
@@ -497,8 +493,6 @@ on('#importFile', 'change', e => {
       if (j._geminiKey) localStorage.geminiKey = j._geminiKey;
       if (j._geminiModel) localStorage.geminiModel = j._geminiModel;
       if (j._thinking) localStorage.thinking = j._thinking;
-      if (j._ollama) localStorage.ollama = j._ollama;
-      if (j._model) localStorage.model = j._model;
       S = JSON.parse(JSON.stringify(DEFAULTS));
       for (const k in j) if (j.hasOwnProperty(k) && k[0] !== '_') S[k] = j[k];
       if (j.prefs) for (const p in j.prefs) if (j.prefs.hasOwnProperty(p)) S.prefs[p] = j.prefs[p];
@@ -509,4 +503,13 @@ on('#importFile', 'change', e => {
   r.readAsText(file);
 });
 on('#cfgWipe', 'click', () => {
-  if (!confirm('Wipe all U
+  if (!confirm('Wipe all Ultron data?')) return;
+  localStorage.removeItem('ultron');
+  S = JSON.parse(JSON.stringify(DEFAULTS)); save(); render(); closeSettings();
+  location.reload();
+});
+function exportData() {
+  const payload = Object.assign({}, S, {
+    _geminiKey: localStorage.geminiKey || '',
+    _geminiModel: localStorage.geminiModel || '',
+    _thinking: localStorage.thin

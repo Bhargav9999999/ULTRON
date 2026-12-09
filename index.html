@@ -7,10 +7,10 @@
 <meta name="description" content="ULTRON — the adversarial assistant.">
 <title>ULTRON</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script>
 (function(){
-  var V='ultron-v1';
+  var V='ultron-v2';
   try{ if(localStorage._ultronV===V) return; localStorage._ultronV=V; }catch(e){ return; }
   var tasks=[];
   if('serviceWorker' in navigator) tasks.push(navigator.serviceWorker.getRegistrations()
@@ -131,8 +131,6 @@
         <option value="HIGH" selected>HIGH (default — Ultron is thorough)</option>
       </select>
     </label>
-    <label>Ollama URL <input id="cfgOllamaUrl" placeholder="http://localhost:11434" autocomplete="off"></label>
-    <label>Ollama model <input id="cfgOllamaModel" placeholder="llama3.2" autocomplete="off"></label>
     <label class="check"><input id="cfgVoice" type="checkbox" checked> Ultron voice (cold)</label>
     <label class="check"><input id="cfgConversation" type="checkbox"> Continuous interrogation</label>
     <label class="check"><input id="cfgDaily" type="checkbox"> Morning assessment at 8am</label>
@@ -148,9 +146,9 @@
 <input id="importFile" type="file" accept="application/json" hidden>
 <div id="bootStatus" class="boot-status">Booting Ultron…</div>
 
-<script src="animation.js?v=1"></script>
-<script src="ai.js?v=1"></script>
-<script src="app.js?v=1"></script>
-<script src="brain.js?v=1"></script>
+<script src="animation.js?v=2"></script>
+<script src="ai.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="brain.js?v=2"></script>
 </body>
 </html>
